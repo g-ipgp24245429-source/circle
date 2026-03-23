@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Area of a Circle</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      font-size: 16px;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Area of a Circle Calculator</h1>
+
+  <p>Enter the radius:</p>
+  <input type="number" id="radius" placeholder="Enter radius" step="any">
+
+  <br>
+
+  <button onclick="calculateArea()">Calculate</button>
+
+  <div id="result"></div>
+
+  <script>
+    function calculateArea() {
+      let r = document.getElementById("radius").value;
+      let area = Math.PI * r * r;
+
+      document.getElementById("result").innerText =
+        "Area = " + area.toFixed(2);
+    }
+  </script>
+
+</body>
+</html>
