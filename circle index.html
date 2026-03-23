@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Area of a Circle</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 50px;
+      margin-top: 30px;
+    }
+
+    .left {
+      text-align: left;
+    }
+
+    input[type="range"] {
+      width: 300px;
+    }
+
+    #circle {
+      width: 100px;
+      height: 100px;
+      border: 3px solid #007BFF;
+      border-radius: 50%;
+      background-color: rgba(0, 123, 255, 0.1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: auto;
+    }
+
+    #label {
+      font-size: 18px;
+      color: #007BFF;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🍕 Area of a Circle</h1>
+
+  <div class="container">
+    
+    <!-- LEFT SIDE -->
+    <div class="left">
+      <h2>A = πr²</h2>
+
+      <p>
+        r = 
+        <span id="radiusValue">3.0</span>
+      </p>
+
+      <input type="range" id="radiusSlider" min="1" max="10" step="0.1" value="3">
+
+      <p id="areaText">A = πr² ≈ 28.27</p>
+      <p id="circText">C = 2πr ≈ 18.85</p>
+    </div>
+
+    <!-- RIGHT SIDE (CIRCLE) -->
+    <div>
+      <div id="circle">
+        <span id="label">r = 3.00</span>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const slider = document.getElementById("radiusSlider");
+    const radiusValue = document.getElementById("radiusValue");
+    const circle = document.getElementById("circle");
+    const label = document.getElementById("label");
+    const areaText = document.getElementById("areaText");
+    const circText = document.getElementById("circText");
+
+    slider.oninput = function () {
+      let r = parseFloat(this.value);
+
+      radiusValue.textContent = r.toFixed(1);
+      label.textContent = "r = " + r.toFixed(2);
+
+      // Scale circle size
+      let size = r * 40;
+      circle.style.width = size + "px";
+      circle.style.height = size + "px";
+
+      // Calculate area & circumference
+      let area = Math.PI * r * r;
+      let circumference = 2 * Math.PI * r;
+
+      areaText.textContent = "A = πr² ≈ " + area.toFixed(2);
+      circText.textContent = "C = 2πr ≈ " + circumference.toFixed(2);
+    };
+  </script>
+
+</body>
+</html>
